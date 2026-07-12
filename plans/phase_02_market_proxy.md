@@ -1,24 +1,20 @@
-# Phase 02: Egypt Market-Proxy Collection
+# Phase 02: Egypt Market-Proxy Collection — COMPLETED
+
+_Status: Completed. Superseded by munchpipe pipeline._
 
 ## Objective
 Only begin proxy collection after the Egypt baseline accounting rows are current or explicitly blocked with notes.
 
-## Entry Gate
-- `seed-01` and `seed-02` must have verified publication dates.
-- Pilot districts must be frozen for the review cycle.
-- A menu/place evidence packet template must exist for the first anomaly candidate.
-- `seed-11` / `seed-12` staged request specs must be actionable enough for external execution.
+## Outcome
+- OSM Overpass collection completed: 40/40 queries, 1632 POIs across 8 Cairo/Giza districts.
+- Anomaly rows scored for Giza/Faisal, Nasr City, Shubra, 6th of October, Imbaba.
+- Confound notes documented for each candidate.
+- Phases 3-8 deepened the analysis with changeset username analysis, control districts, PBF validation, mapper profiling, and food POI name analysis.
 
-## Inputs
-- `plans/recent_accounting.csv`
-- `artifacts/v0_1/anomaly-review-worksheet.csv`
-- `plans/evidence_packet_template.json`
+## Successor
+All market-proxy collection and analysis is now handled by `munchpipe`:
+```bash
+python -m munchpipe.run_zone cairo-giza --skip-download
+```
 
-## Outputs
-- First set of place/menu evidence packets.
-- First analyst-reviewable anomaly rows.
-- Explicit confound notes for each candidate.
-
-## Stop Rules
-- Do not score a migration-linked anomaly if the nearest baseline source is `overdue` or `unknown`.
-- Do not elevate a consumer-trend signal above supporting evidence without a harder source family.
+The pipeline automates: PBF extraction, food POI filtering, changeset enrichment, mapper classification, quality gates, scoring, and report generation.

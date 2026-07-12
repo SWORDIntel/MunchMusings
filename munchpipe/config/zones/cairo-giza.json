@@ -1,0 +1,109 @@
+{
+  "zone_id": "cairo-giza-pilot",
+  "zone_name": "Cairo/Giza pilot",
+  "country": "Egypt",
+  "country_code": "eg",
+  "pack_id": "EGY-PACK-001",
+  "baseline_event_date": "2023-04-15",
+  "baseline_event_label": "Sudan conflict displacement",
+  "pbf_url": "https://download.geofabrik.de/africa/egypt-latest.osm.pbf",
+  "pbf_path": "artifacts/collection/raw/geofabrik/egypt-latest.osm.pbf",
+  "tags": [
+    ["shop", "bakery"],
+    ["shop", "convenience"],
+    ["shop", "supermarket"],
+    ["amenity", "cafe"],
+    ["shop", "confectionery"]
+  ],
+  "hypothesis_keywords": {
+    "sudanese_cuisine": ["sudan", "sudanes", "khartoum", "ful", "kisra", "asida", "bukari", "obra", "tagalia", "bamia", "goraasa", "shaaria", "karkadeh", "tamarind"]
+  },
+  "districts": [
+    {
+      "name": "Imbaba",
+      "role": "candidate",
+      "bbox": [30.04, 31.20, 30.08, 31.24],
+      "anomaly_id": "EGY-A-005"
+    },
+    {
+      "name": "Nasr City",
+      "role": "candidate",
+      "bbox": [30.00, 31.29, 30.10, 31.39],
+      "anomaly_id": "EGY-A-003"
+    },
+    {
+      "name": "Ain Shams",
+      "role": "candidate",
+      "bbox": [30.05, 31.29, 30.11, 31.35],
+      "anomaly_id": null
+    },
+    {
+      "name": "Shubra El Kheima",
+      "role": "candidate",
+      "bbox": [30.08, 31.20, 30.18, 31.30],
+      "anomaly_id": "EGY-A-002"
+    },
+    {
+      "name": "Giza/Faisal",
+      "role": "candidate",
+      "bbox": [30.00, 31.17, 30.06, 31.23],
+      "anomaly_id": "EGY-A-001"
+    },
+    {
+      "name": "6th of October",
+      "role": "candidate",
+      "bbox": [29.93, 30.94, 30.05, 31.05],
+      "anomaly_id": "EGY-A-004"
+    },
+    {
+      "name": "Heliopolis",
+      "role": "control",
+      "bbox": [30.06, 31.31, 30.12, 31.37]
+    },
+    {
+      "name": "Dokki",
+      "role": "control",
+      "bbox": [30.02, 31.19, 30.05, 31.22]
+    },
+    {
+      "name": "New Cairo",
+      "role": "control",
+      "bbox": [29.93, 31.33, 30.08, 31.60]
+    },
+    {
+      "name": "Sheikh Zayed",
+      "role": "control",
+      "bbox": [29.97, 30.90, 30.08, 31.02]
+    }
+  ],
+  "scoring": {
+    "base_score": 85,
+    "penalties": {
+      "single_source": -5,
+      "campaign_dominance": -4,
+      "keyword_mismatch": -5,
+      "low_coverage": -10,
+      "no_control_differential": -3,
+      "remote_mapper_only": -2,
+      "cross_source_divergence": -3,
+      "cuisine_signal_strength": -3,
+      "demographic_correlation": -2
+    },
+    "labels": {
+      "confirmed": {"min": 80},
+      "tentative": {"min": 60},
+      "unconfirmed": {"min": 40},
+      "rejected": {"min": 0}
+    }
+  },
+  "quality_gates": {
+    "max_bbox_km2": 500,
+    "min_total_nodes": 1000,
+    "campaign_threshold_pct": 50,
+    "control_ratio_threshold": 2.0,
+    "pbf_overpass_divergence_pct": 15,
+    "cross_source_divergence_pct": 50,
+    "cuisine_signal_z_threshold": 2.0,
+    "min_target_cuisine_pois": 5
+  }
+}

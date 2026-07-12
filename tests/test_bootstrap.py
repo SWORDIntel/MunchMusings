@@ -327,7 +327,7 @@ class BootstrapTests(unittest.TestCase):
                 '\n'.join(
                     [
                         'source_id,rank,source_name,source_family,priority_tier,region_or_country,refresh_cadence,expected_recency_window,last_checked_utc,last_published_date,latest_period_covered,claim_date_utc,recency_status,owner,evidence_link,evidence_path,status,next_check_due_utc,next_action,notes,url',
-                        'seed-01,1,UNHCR Egypt data portal,humanitarian,tier1,Egypt,weekly,8 days,2026-03-20T00:00:00Z,2026-03-21,2026-03,2026-03-25T00:00:00Z,current,ops-a,https://example.test/evidence,/tmp/evidence.md,in_review,2026-03-28T00:00:00Z,Verify Sudan split,Preserve this note,https://data.unhcr.org/en/country/egy',
+                        'seed-01,1,UNHCR Egypt data portal,humanitarian,tier1,Egypt,weekly,8 days,2026-07-04T00:00:00Z,2026-07-04,2026-07,2026-07-04T00:00:00Z,current,ops-a,https://example.test/evidence,/tmp/evidence.md,in_review,2026-07-12T00:00:00Z,Verify Sudan split,Preserve this note,https://data.unhcr.org/en/country/egy',
                     ]
                 )
                 + '\n'
@@ -378,8 +378,8 @@ class BootstrapTests(unittest.TestCase):
                 '\n'.join(
                     [
                         'source_id,rank,source_name,source_family,priority_tier,region_or_country,refresh_cadence,expected_recency_window,last_checked_utc,last_published_date,latest_period_covered,claim_date_utc,recency_status,owner,evidence_link,evidence_path,status,next_check_due_utc,next_action,notes,url',
-                        'seed-01,1,UNHCR Egypt data portal,humanitarian,tier1,Egypt,weekly,8 days,2026-03-20T00:00:00Z,2026-03-21,2026-03,2026-03-25T00:00:00Z,current,ops-a,https://example.test/evidence,/tmp/evidence.md,in_review,2026-03-28T00:00:00Z,Verify Sudan split,Current baseline row,https://data.unhcr.org/en/country/egy',
-                        'seed-24,24,HDX Humanitarian API,humanitarian_feed,tier1,Global,weekly,8 days,2026-03-25T00:00:00Z,,,2026-03-25T00:00:00Z,unknown,source_monitor,https://example.test/hapi,,in_review,2026-04-02T00:00:00Z,Capture dated product evidence,Existing HAPI note,https://data.humdata.org/hapi',
+                        'seed-01,1,UNHCR Egypt data portal,humanitarian,tier1,Egypt,weekly,8 days,2026-07-04T00:00:00Z,2026-07-04,2026-07,2026-07-04T00:00:00Z,current,ops-a,https://example.test/evidence,/tmp/evidence.md,in_review,2026-07-12T00:00:00Z,Verify Sudan split,Current baseline row,https://data.unhcr.org/en/country/egy',
+                        'seed-24,24,HDX Humanitarian API,humanitarian_feed,tier1,Global,weekly,8 days,2026-07-04T00:00:00Z,,,2026-07-04T00:00:00Z,unknown,source_monitor,https://example.test/hapi,,in_review,2026-07-12T00:00:00Z,Capture dated product evidence,Existing HAPI note,https://data.humdata.org/hapi',
                     ]
                 )
                 + '\n'
@@ -971,8 +971,8 @@ class BootstrapTests(unittest.TestCase):
                 '\n'.join(
                     [
                         'source_id,rank,source_name,source_family,priority_tier,region_or_country,refresh_cadence,expected_recency_window,last_checked_utc,last_published_date,latest_period_covered,claim_date_utc,recency_status,owner,evidence_link,evidence_path,status,next_check_due_utc,next_action,notes,url',
-                        'seed-01,1,UNHCR Egypt data portal,humanitarian,tier1,Egypt,weekly,8 days,2026-03-25T00:00:00Z,2026-03-21,2026-03,2026-03-25T00:00:00Z,current,ops-a,https://example.test/evidence,,in_review,2026-04-02T00:00:00Z,Current row,Current note,https://data.unhcr.org/en/country/egy',
-                        'seed-24,24,HDX Humanitarian API,humanitarian_feed,tier1,Global,weekly,8 days,2026-03-25T00:00:00Z,,,2026-03-25T00:00:00Z,unknown,source_monitor,https://example.test/hapi,,in_review,2026-04-02T00:00:00Z,Capture dated product evidence,Existing HAPI note,https://data.humdata.org/hapi',
+                        'seed-01,1,UNHCR Egypt data portal,humanitarian,tier1,Egypt,weekly,8 days,2026-07-04T00:00:00Z,2026-07-04,2026-07,2026-07-04T00:00:00Z,current,ops-a,https://example.test/evidence,,in_review,2026-07-12T00:00:00Z,Current row,Current note,https://data.unhcr.org/en/country/egy',
+                        'seed-24,24,HDX Humanitarian API,humanitarian_feed,tier1,Global,weekly,8 days,2026-07-04T00:00:00Z,,,2026-07-04T00:00:00Z,unknown,source_monitor,https://example.test/hapi,,in_review,2026-07-12T00:00:00Z,Capture dated product evidence,Existing HAPI note,https://data.humdata.org/hapi',
                     ]
                 )
                 + '\n'
@@ -1023,7 +1023,7 @@ class BootstrapTests(unittest.TestCase):
                 '\n'.join(
                     [
                         'source_id,rank,source_name,source_family,priority_tier,region_or_country,refresh_cadence,expected_recency_window,last_checked_utc,last_published_date,latest_period_covered,claim_date_utc,recency_status,owner,evidence_link,evidence_path,status,next_check_due_utc,next_action,notes,url',
-                        'seed-21,21,Old FAO label,macro_price,tier1,Global,monthly,35 days,2026-03-25T00:00:00Z,2026-02-12,2026-02,2026-03-25T00:00:00Z,due_now,source_monitor,https://example.test/fao,,in_review,2026-04-29T00:00:00Z,Ledger next action,Ledger note,https://www.fao.org/giews/food-prices/en/',
+                        'seed-21,21,Old FAO label,macro_price,tier1,Global,monthly,35 days,2026-07-04T00:00:00Z,2026-05-25,2026-05,2026-07-04T00:00:00Z,due_now,source_monitor,https://example.test/fao,,in_review,2026-07-12T00:00:00Z,Ledger next action,Ledger note,https://www.fao.org/giews/food-prices/en/',
                     ]
                 )
                 + '\n'
@@ -1067,7 +1067,7 @@ class BootstrapTests(unittest.TestCase):
             self.assertEqual(row['evidence_link'], 'https://example.test/fao')
             self.assertEqual(row['source_name'], 'FAO FPMA Food Price Monitoring and Analysis')
             self.assertEqual(row['recency_status'], 'due_now')
-            self.assertEqual(row['latest_period_covered'], '2026-02')
+            self.assertEqual(row['latest_period_covered'], '2026-05')
 
     def test_verification_sprint_action_is_idempotent(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -4148,12 +4148,12 @@ class BootstrapTests(unittest.TestCase):
                         'source_id': 'seed-27',
                         'source_name': 'WFP Global Market Monitor',
                         'adapter_type': 'hdx_dataset_metadata',
-                        'captured_utc': '2026-03-25T12:00:00Z',
+                        'captured_utc': '2026-07-04T12:00:00Z',
                         'secondary_raw_path': 'artifacts/collection/raw/seed-27/detail.html',
                         'verification_updates': {
                             'source_id': 'seed-27',
-                            'last_checked_utc': '2026-03-25T12:00:00Z',
-                            'last_published_date': '2026-03-20',
+                            'last_checked_utc': '2026-07-04T12:00:00Z',
+                            'last_published_date': '2026-07-04',
                             'latest_period_covered': '',
                             'claim_date_utc': '',
                             'owner': '',
@@ -4195,10 +4195,10 @@ class BootstrapTests(unittest.TestCase):
             with Path(result['recent_accounting_csv']).open(newline='') as handle:
                 accounting_rows = {row['source_id']: row for row in csv.DictReader(handle)}
 
-            self.assertEqual(findings_rows['seed-27']['last_published_date'], '2026-03-20')
+            self.assertEqual(findings_rows['seed-27']['last_published_date'], '2026-07-04')
             self.assertEqual(findings_rows['seed-27']['mirror_evidence_link'], 'https://example.test/mirror/global-market-monitor')
             self.assertEqual(findings_rows['seed-27']['evidence_path'], 'artifacts/collection/raw/seed-27/detail.html')
-            self.assertEqual(accounting_rows['seed-27']['last_published_date'], '2026-03-20')
+            self.assertEqual(accounting_rows['seed-27']['last_published_date'], '2026-07-04')
             self.assertEqual(accounting_rows['seed-27']['mirror_evidence_link'], 'https://example.test/mirror/global-market-monitor')
             self.assertEqual(accounting_rows['seed-27']['evidence_path'], 'artifacts/collection/raw/seed-27/detail.html')
             self.assertEqual(accounting_rows['seed-27']['recency_status'], 'current')

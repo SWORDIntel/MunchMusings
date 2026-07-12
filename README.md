@@ -4,6 +4,8 @@ MunchMusings is a planning-first, public-source intelligence workspace for detec
 
 ## Current State
 
+- `munchpipe` now provides a config-driven zone analysis pipeline for OSM food POIs, changeset enrichment, cuisine classification, demographic context, quality gates, anomaly scoring, and report generation.
+- Two worked pilots are included: Cairo/Giza (`cairo-giza`) and Israel (`israel-pilot`), with tracked pipeline results and zone briefs under `artifacts/`.
 - Source accounting is mostly closed: [plans/work_queue.csv](plans/work_queue.csv) has one active recency task, `ACC-RA-033`.
 - External execution is now first-class in the queue: `EXT-011` through `EXT-020` are the live staged-external operator tasks, and each row now carries the staged contract path plus inline execution metadata such as request method, connector state, and query context.
 - The collection manifest is stable at 27 completed runs and 7 honest `staged_external` runs in `artifacts/collection/collection-run-manifest.csv`.
@@ -22,6 +24,33 @@ If you only read one planning document, read:
 ```bash
 python bootstrap.py
 ```
+
+## MunchPipe Zone Analysis
+
+Run the current Cairo/Giza or Israel pilot from the repository root:
+
+```bash
+python -m munchpipe.run_zone cairo-giza --skip-download
+python -m munchpipe.run_zone israel-pilot --skip-download
+```
+
+Omit `--skip-download` to fetch the configured Geofabrik PBF with `aria2c` (or `wget` as a fallback). PBF analysis requires the `osmium` command-line tool. The pipeline uses Python's standard library; the optional Google Places cross-validation step additionally requires a valid `GOOGLE_PLACES_API_KEY` environment variable.
+
+Useful options:
+
+- `--district "Imbaba"` limits scoring and reporting to one configured district.
+- `--check-freshness` compares local PBF counts with current Overpass results.
+- `--cross-validate` compares OSM coverage with Google Places.
+- `--skip-download` reuses the PBF path configured in `munchpipe/config/zones/<zone>.json`.
+
+Each run writes its primary outputs to `artifacts/<zone_id>/pipeline/`:
+
+- `pipeline-results.json` — complete machine-readable measurements, quality gates, and scores.
+- `anomaly-worksheet.csv` — analyst-facing district score worksheet.
+- `brief-sections.md` — generated material for the zone brief.
+- `cross-validation.json` — Google Places comparison data when cross-validation is enabled.
+
+Zone definitions live in `munchpipe/config/zones/`. Each config declares candidate and control districts, the baseline event, food-related OSM tags, hypothesis keywords, scoring penalties, and quality thresholds.
 
 ## Recommended Flow
 
@@ -224,6 +253,10 @@ After a successful zone briefing run, the launcher writes a zone-specific folder
 ## Repository Layout
 
 - `bootstrap.py` — GUI/TUI/CLI bootstrap launcher with progress reporting, validation, and inspection flows.
+- `munchpipe/` — config-driven OSM and public-source zone analysis package.
+- `munchpipe/config/zones/` — Cairo/Giza and Israel pilot definitions, including candidate/control districts and scoring rules.
+- `munchpipe/config/demographics/` — tracked district population, refugee, and displacement inputs used for demographic context.
+- `artifacts/cairo-giza-pilot/` and `artifacts/israel-pilot/` — worked pilot results, supporting PBF extracts, and published zone briefs.
 - `seed/preseed_sources_v1.json` — canonical preseeded source stack, now expanded to 34 sources.
 - `artifacts/bootstrap/` — versioned generated JSON and CSV artifacts.
 - `artifacts/v0_1/` — generated operator pack for source ownership, district scoring, event baselines, anomaly review, and pilot execution.
@@ -240,6 +273,7 @@ After a successful zone briefing run, the launcher writes a zone-specific folder
 - `docs/district-selection-matrix.md` — monitoring/control district selection method.
 - `docs/v0.1-execution-plan.md` — phased execution plan with acceptance criteria.
 - `tests/test_bootstrap.py` — stdlib test coverage for launcher behaviors.
+- `tests/test_munchpipe.py` — unit and integration coverage for zone configuration, cuisine classification, time series, quality gates, scoring, and reports.
 - `tests/test_evidence_loop.py` — fixture coverage for briefing/evidence-loop ingestion.
 
 ## Test Command

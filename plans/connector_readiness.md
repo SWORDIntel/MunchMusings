@@ -1,6 +1,6 @@
 # Connector Readiness
 
-_Generated: 2026-03-28T22:12:31Z._
+_Generated: 2026-07-06T07:07:15Z._
 
 ## Purpose
 - Track connector, query, and staged external execution infrastructure separately from publication-date verification.

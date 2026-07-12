@@ -1,0 +1,119 @@
+{
+  "zone_id": "israel-pilot",
+  "zone_name": "Israel pilot",
+  "country": "Israel",
+  "country_code": "il",
+  "pack_id": "ISR-PACK-001",
+  "baseline_event_date": "2023-10-07",
+  "baseline_event_label": "Gaza conflict escalation",
+  "pbf_url": "https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf",
+  "pbf_path": "artifacts/collection/raw/geofabrik/israel-and-palestine-latest.osm.pbf",
+  "tags": [
+    ["shop", "bakery"],
+    ["shop", "convenience"],
+    ["shop", "supermarket"],
+    ["amenity", "cafe"],
+    ["shop", "confectionery"],
+    ["amenity", "restaurant"],
+    ["amenity", "fast_food"]
+  ],
+  "hypothesis_keywords": {
+    "gaza_displacement_cuisine": ["gaza", "gazan", "palestinian", "palestine", "falafel", "hummus", "shawarma", "mansaf", "maqluba", "knafeh", "musakhan", "fatteh", "maftoul", "sumaghiyyeh", "qidreh", "sayadiyeh", "qidra"],
+    "evacuee_food_signal": ["evacuee", "displaced", "temporary", "pop-up"],
+    "israeli_cuisine": ["shakshuka", "sabich", "borekas", "borakas", "jachnun", "malabi", "rugelach", "sufganiyah", "sufganiyot", "pita"]
+  },
+  "districts": [
+    {
+      "name": "Tel Aviv Center",
+      "role": "candidate",
+      "bbox": [32.05, 34.76, 32.09, 34.80],
+      "anomaly_id": "ISR-A-001"
+    },
+    {
+      "name": "South Tel Aviv",
+      "role": "candidate",
+      "bbox": [32.00, 34.76, 32.05, 34.80],
+      "anomaly_id": "ISR-A-002"
+    },
+    {
+      "name": "Bat Yam",
+      "role": "candidate",
+      "bbox": [32.00, 34.74, 32.04, 34.80],
+      "anomaly_id": "ISR-A-003"
+    },
+    {
+      "name": "Rishon LeZion",
+      "role": "candidate",
+      "bbox": [31.95, 34.74, 32.02, 34.84],
+      "anomaly_id": null
+    },
+    {
+      "name": "Ashdod",
+      "role": "candidate",
+      "bbox": [31.78, 34.62, 31.84, 34.70],
+      "anomaly_id": "ISR-A-004"
+    },
+    {
+      "name": "Ashkelon",
+      "role": "candidate",
+      "bbox": [31.65, 34.54, 31.70, 34.60],
+      "anomaly_id": null
+    },
+    {
+      "name": "West Jerusalem",
+      "role": "candidate",
+      "bbox": [31.76, 35.20, 31.80, 35.24],
+      "anomaly_id": "ISR-A-005"
+    },
+    {
+      "name": "Haifa",
+      "role": "control",
+      "bbox": [32.79, 34.98, 32.82, 35.02]
+    },
+    {
+      "name": "Netanya",
+      "role": "control",
+      "bbox": [32.27, 34.84, 32.33, 34.90]
+    },
+    {
+      "name": "Beersheba",
+      "role": "control",
+      "bbox": [31.23, 34.78, 31.28, 34.82]
+    },
+    {
+      "name": "Modiin",
+      "role": "control",
+      "bbox": [31.89, 35.00, 31.94, 35.04]
+    }
+  ],
+  "scoring": {
+    "base_score": 85,
+    "penalties": {
+      "single_source": -5,
+      "campaign_dominance": -4,
+      "keyword_mismatch": -5,
+      "low_coverage": -10,
+      "no_control_differential": -3,
+      "remote_mapper_only": -2,
+      "cross_source_divergence": -3,
+      "cuisine_signal_strength": -3,
+      "demographic_correlation": -2
+    },
+    "labels": {
+      "confirmed": {"min": 80},
+      "tentative": {"min": 60},
+      "unconfirmed": {"min": 40},
+      "rejected": {"min": 0}
+    }
+  },
+  "quality_gates": {
+    "max_bbox_km2": 500,
+    "min_total_nodes": 1000,
+    "campaign_threshold_pct": 50,
+    "control_ratio_threshold": 2.0,
+    "pbf_overpass_divergence_pct": 15,
+    "cross_source_divergence_pct": 50,
+    "cuisine_signal_z_threshold": 2.0,
+    "min_target_cuisine_pois": 5
+  }
+}

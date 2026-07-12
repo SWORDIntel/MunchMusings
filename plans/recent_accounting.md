@@ -1,6 +1,6 @@
 # Recent Accounting Summary
 
-_Generated: 2026-03-28T22:12:31Z._
+_Generated: 2026-07-06T07:07:31Z._
 
 ## Why this exists
 - This ledger is the execution checkpoint for keeping source claims recent, attributable, and reviewable.
@@ -10,9 +10,9 @@ _Generated: 2026-03-28T22:12:31Z._
 
 ## Snapshot
 - Total tracked sources: 30
-- Current: 21
+- Current: 14
 - Due now: 0
-- Overdue: 0
+- Overdue: 7
 - Blocked: 0
 - Manual review cadence: 3
 - Unknown recency: 6
@@ -20,6 +20,6 @@ _Generated: 2026-03-28T22:12:31Z._
 - Pending review rows: 6
 
 ## Immediate actions
-1. Resolve the remaining tier-1 non-current rows first: seed-33.
+1. Resolve the remaining tier-1 non-current rows first: seed-02, seed-03, seed-04, seed-05, seed-06.
 2. Treat `unknown` and `overdue` rows as the priority backlog before due-now or manual-review cleanup.
 3. Backfill `owner` for the remaining unassigned rows so queue ownership matches the ledger.

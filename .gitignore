@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
+munchpipe/cache/
 artifacts/bootstrap/
 artifacts/briefings/
 artifacts/collection/
