@@ -12,6 +12,8 @@ import time
 import select
 import tty
 import termios
+import threading
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
@@ -31,6 +33,22 @@ MANIFEST_PATH = REPO_ROOT / 'artifacts/collection/collection-run-manifest.csv'
 ACCOUNTING_PATH = REPO_ROOT / 'plans/recent_accounting.csv'
 ANOMALY_REPORT_PATH = REPO_ROOT / 'plans/regional_anomaly_report.csv'
 CYCLE_ROOT = REPO_ROOT / 'artifacts/operating-cycles'
+
+pipeline_process = None
+pipeline_lock = threading.Lock()
+
+def start_pipeline():
+    global pipeline_process
+    with pipeline_lock:
+        if pipeline_process is None or pipeline_process.poll() is not None:
+            cmd = [sys.executable, str(REPO_ROOT / 'scripts/run_operating_cycle.py')]
+            pipeline_process = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+def stop_pipeline():
+    global pipeline_process
+    with pipeline_lock:
+        if pipeline_process and pipeline_process.poll() is None:
+            pipeline_process.terminate()
 
 console = Console()
 
